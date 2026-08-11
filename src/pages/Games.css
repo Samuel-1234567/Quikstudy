@@ -1,0 +1,80 @@
+.page.games {
+  max-width: 48rem;
+  width: 100%;
+}
+
+.games__header {
+  margin-bottom: 2.25rem;
+}
+
+.games__header p {
+  max-width: 32rem;
+}
+
+.games__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 1.25rem;
+}
+
+.games__card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 11rem;
+  padding: 1.35rem 1.4rem 1.5rem;
+  border-radius: 1rem;
+  border: 1px solid var(--border-strong);
+  background:
+    linear-gradient(
+      160deg,
+      color-mix(in srgb, var(--accent) 10%, transparent),
+      transparent 55%
+    ),
+    color-mix(in srgb, var(--bg) 78%, transparent);
+  text-decoration: none;
+  color: inherit;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.games__card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border-strong));
+}
+
+.games__card-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.65rem;
+}
+
+.games__card-title {
+  font-family: var(--display);
+  font-size: 1.65rem;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  margin: 0 0 0.55rem;
+  color: var(--text-h);
+}
+
+.games__card-blurb {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .games__card:hover {
+    transform: none;
+  }
+}

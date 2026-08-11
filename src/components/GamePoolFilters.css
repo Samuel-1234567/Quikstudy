@@ -1,0 +1,89 @@
+.game-filters {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  margin: 0 0 1.25rem;
+}
+
+.game-filters__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  max-width: 22rem;
+}
+
+.game-filters__label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.game-filters__select {
+  appearance: none;
+  font: inherit;
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--text-h);
+  background:
+    linear-gradient(45deg, transparent 50%, var(--text) 50%) calc(100% - 1.1rem) calc(50% - 0.15rem) / 0.4rem 0.4rem no-repeat,
+    linear-gradient(135deg, var(--text) 50%, transparent 50%) calc(100% - 0.75rem) calc(50% - 0.15rem) / 0.4rem 0.4rem no-repeat,
+    color-mix(in srgb, var(--bg) 70%, #fff);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 0.55rem;
+  padding: 0.65rem 2.25rem 0.65rem 0.9rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.game-filters__select:hover,
+.game-filters__select:focus-visible {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.game-filters__subject {
+  margin: 0;
+  padding: 0;
+  border: none;
+  min-inline-size: 0;
+}
+
+.game-filters__subject-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.45rem;
+}
+
+.game-filters__subject-option {
+  appearance: none;
+  border: 1.5px solid var(--border-strong);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 0.45rem 1rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.game-filters__subject-option:hover {
+  color: var(--text-h);
+  background: var(--surface);
+}
+
+.game-filters__subject-option--active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.game-filters__subject-option--active:hover {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+  color: #fff;
+}

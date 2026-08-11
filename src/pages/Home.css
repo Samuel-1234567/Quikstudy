@@ -1,0 +1,324 @@
+.marketing {
+  flex: 1;
+  width: 100%;
+}
+
+.marketing__hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 28rem) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
+  min-height: calc(100svh - 4.5rem);
+  width: 100%;
+  padding: clamp(2rem, 5vw, 3.5rem) 0 clamp(2rem, 5vw, 3.5rem) clamp(1rem, 4vw, 1.75rem);
+  overflow: hidden;
+}
+
+.marketing__hero-copy {
+  position: relative;
+  z-index: 1;
+  padding-right: 1rem;
+  animation: marketing-rise 0.7s ease both;
+}
+
+.marketing__brand {
+  font-family: var(--display);
+  font-size: clamp(3.4rem, 9vw, 5.5rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  margin: 0 0 1.1rem;
+  color: var(--text-h);
+  animation: marketing-rise 0.75s ease 0.04s both;
+}
+
+.marketing__headline {
+  font-family: var(--display);
+  font-size: clamp(1.35rem, 2.8vw, 1.75rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin: 0 0 0.7rem;
+  color: var(--text-h);
+  animation: marketing-rise 0.75s ease 0.1s both;
+}
+
+.marketing__support {
+  margin: 0 0 1.75rem;
+  max-width: 24rem;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  color: var(--text);
+  animation: marketing-rise 0.75s ease 0.16s both;
+}
+
+.marketing__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  animation: marketing-rise 0.75s ease 0.22s both;
+}
+
+.marketing__cta {
+  appearance: none;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem 1.35rem;
+  border-radius: 0.65rem;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.marketing__cta:hover {
+  transform: translateY(-1px);
+}
+
+.marketing__cta--primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.marketing__cta--primary:hover {
+  background: var(--accent-strong);
+}
+
+.marketing__cta--ghost {
+  background: transparent;
+  color: var(--text-h);
+  box-shadow: inset 0 0 0 1.5px var(--border-strong);
+}
+
+.marketing__cta--ghost:hover {
+  background: var(--surface);
+}
+
+.marketing__hero-visual {
+  position: relative;
+  align-self: stretch;
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  animation: marketing-fade 0.9s ease 0.18s both;
+}
+
+.marketing__stage-plane {
+  width: min(100%, 36rem);
+  min-height: min(70svh, 32rem);
+  margin-right: 0;
+  padding: clamp(1.75rem, 4vw, 2.75rem);
+  border-radius: 1.25rem 0 0 1.25rem;
+  background:
+    linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--accent) 88%, #000) 0%,
+      color-mix(in srgb, var(--accent) 70%, #1a5c56) 55%,
+      #0a2f2c 100%
+    );
+  color: #e8f5f3;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.25rem;
+  align-content: center;
+  box-shadow: -18px 0 48px rgba(11, 61, 58, 0.18);
+  animation: marketing-slide 0.85s ease 0.25s both;
+}
+
+.marketing__stage-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 0.2rem;
+}
+
+.marketing__node {
+  display: grid;
+  place-items: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 50%;
+  border: 2px solid rgba(232, 245, 243, 0.35);
+  background: transparent;
+  color: transparent;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.marketing__node--done,
+.marketing__node--current {
+  background: #3dd6c6;
+  border-color: #3dd6c6;
+  color: #072e2c;
+}
+
+.marketing__node--current {
+  box-shadow: 0 0 0 5px rgba(61, 214, 198, 0.28);
+  animation: marketing-pulse 2.4s ease infinite;
+}
+
+.marketing__connector {
+  width: 2px;
+  flex: 1;
+  min-height: 1.6rem;
+  margin: 0.35rem 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(61, 214, 198, 0.75),
+    rgba(232, 245, 243, 0.2)
+  );
+  border-radius: 999px;
+}
+
+.marketing__connector--faint {
+  background: linear-gradient(
+    to bottom,
+    rgba(232, 245, 243, 0.28),
+    rgba(232, 245, 243, 0.08)
+  );
+}
+
+.marketing__stage-copy {
+  padding-top: 0.15rem;
+}
+
+.marketing__stage-eyebrow {
+  margin: 0 0 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(232, 245, 243, 0.72);
+}
+
+.marketing__stage-title {
+  margin: 0 0 0.55rem;
+  font-family: var(--display);
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: #fff;
+}
+
+.marketing__stage-body {
+  margin: 0;
+  max-width: 18rem;
+  font-size: 0.98rem;
+  line-height: 1.45;
+  color: rgba(232, 245, 243, 0.82);
+}
+
+.marketing__section,
+.marketing__closing {
+  max-width: 36rem;
+  padding: 4.5rem clamp(1rem, 4vw, 1.75rem);
+  animation: marketing-rise 0.7s ease both;
+}
+
+.marketing__section h2,
+.marketing__closing h2 {
+  font-family: var(--display);
+  font-size: clamp(1.7rem, 3.5vw, 2.25rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin: 0 0 0.75rem;
+  color: var(--text-h);
+}
+
+.marketing__section p {
+  margin: 0;
+  font-size: 1.08rem;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.marketing__closing {
+  padding-bottom: 5.5rem;
+}
+
+@keyframes marketing-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes marketing-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes marketing-slide {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes marketing-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 5px rgba(61, 214, 198, 0.22);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(61, 214, 198, 0.12);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marketing__hero-copy,
+  .marketing__brand,
+  .marketing__headline,
+  .marketing__support,
+  .marketing__actions,
+  .marketing__hero-visual,
+  .marketing__stage-plane,
+  .marketing__section,
+  .marketing__closing,
+  .marketing__node--current {
+    animation: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .marketing__hero {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding: 2.5rem 0 0;
+  }
+
+  .marketing__hero-copy {
+    padding: 0 clamp(1rem, 4vw, 1.75rem) 2rem;
+  }
+
+  .marketing__hero-visual {
+    min-height: 22rem;
+  }
+
+  .marketing__stage-plane {
+    width: 100%;
+    min-height: 20rem;
+    border-radius: 1.25rem 1.25rem 0 0;
+    box-shadow: none;
+  }
+}

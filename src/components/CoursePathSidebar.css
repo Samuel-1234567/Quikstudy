@@ -1,0 +1,155 @@
+.course-path-sidebar {
+  position: sticky;
+  top: 5.25rem;
+  padding: 1rem 0 1rem 1.15rem;
+  border-left: 1.5px solid var(--border);
+  animation: course-path-sidebar-rise 0.55s ease 0.1s both;
+}
+
+.course-path-sidebar h2 {
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 0 0 0.85rem;
+  color: var(--text);
+}
+
+.course-path-sidebar__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.course-path-sidebar__item {
+  display: grid;
+  grid-template-columns: 1.55rem 1fr;
+  gap: 0.65rem;
+  align-items: start;
+  color: var(--text);
+}
+
+.course-path-sidebar__marker {
+  display: grid;
+  place-items: center;
+  width: 1.55rem;
+  height: 1.55rem;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  background: transparent;
+  color: transparent;
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1;
+  margin-top: 0.05rem;
+}
+
+.course-path-sidebar__item--complete .course-path-sidebar__marker,
+.course-path-sidebar__item--current .course-path-sidebar__marker {
+  color: #fff;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.course-path-sidebar__item--complete:not(
+    .course-path-sidebar__item--current
+  )
+  .course-path-sidebar__marker {
+  font-size: 0.65rem;
+}
+
+.course-path-sidebar__item--quiz .course-path-sidebar__marker,
+.course-path-sidebar__item--exam .course-path-sidebar__marker {
+  font-size: 0.65rem;
+}
+
+.course-path-sidebar__item--quiz.course-path-sidebar__item--complete
+  .course-path-sidebar__marker,
+.course-path-sidebar__item--quiz.course-path-sidebar__item--current
+  .course-path-sidebar__marker {
+  background: transparent;
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.course-path-sidebar__item--exam.course-path-sidebar__item--complete
+  .course-path-sidebar__marker,
+.course-path-sidebar__item--exam.course-path-sidebar__item--current
+  .course-path-sidebar__marker {
+  background: #a15c1a;
+  border-color: #a15c1a;
+  color: #fff;
+}
+
+.course-path-sidebar__item--quiz .course-path-sidebar__label,
+.course-path-sidebar__item--exam .course-path-sidebar__label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.course-path-sidebar__label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--text);
+  padding-top: 0.15rem;
+}
+
+.course-path-sidebar__item--current .course-path-sidebar__label {
+  color: var(--text-h);
+  font-weight: 600;
+}
+
+.course-path-sidebar__now {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.course-path-sidebar__item--exam.course-path-sidebar__item--current
+  .course-path-sidebar__now {
+  color: #a15c1a;
+}
+
+@keyframes course-path-sidebar-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .course-path-sidebar {
+    position: static;
+    padding: 0 0 1.25rem;
+    margin-bottom: 0.5rem;
+    border-left: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .course-path-sidebar__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+    gap: 0.65rem 1rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .course-path-sidebar__list {
+    grid-template-columns: 1fr;
+  }
+}

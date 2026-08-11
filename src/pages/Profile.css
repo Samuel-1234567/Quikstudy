@@ -1,0 +1,30 @@
+.page.profile {
+  max-width: 36rem;
+}
+
+.profile__header {
+  margin-bottom: 2rem;
+}
+
+.profile__header h1 {
+  margin-bottom: 0.55rem;
+}
+
+.profile__logout {
+  appearance: none;
+  border: none;
+  background: var(--surface-strong);
+  color: var(--text-h);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.75rem 1.2rem;
+  border-radius: 0.65rem;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.profile__logout:hover {
+  background: var(--surface);
+  transform: translateY(-1px);
+}

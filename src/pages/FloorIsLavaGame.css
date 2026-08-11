@@ -1,0 +1,740 @@
+.page.lava {
+  max-width: 52rem;
+  width: 100%;
+}
+
+.lava__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.lava__back {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.lava__back:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.lava__clearance {
+  font-variant-numeric: tabular-nums;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--text-h);
+  padding: 0.35rem 0.7rem;
+  border-radius: 0.55rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.lava__clearance--danger {
+  color: #a33a2f;
+  border-color: color-mix(in srgb, #a33a2f 35%, var(--border));
+  background: color-mix(in srgb, #a33a2f 10%, var(--bg));
+  animation: lava-pulse 0.9s ease-in-out infinite;
+}
+
+@media (prefers-color-scheme: dark) {
+  .lava__clearance--danger {
+    color: #f0a39a;
+    border-color: color-mix(in srgb, #f0a39a 35%, var(--border));
+    background: color-mix(in srgb, #f0a39a 12%, var(--bg));
+  }
+}
+
+.lava__toolbar-stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.55rem;
+}
+
+.lava__streak {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--accent);
+  padding: 0.35rem 0.7rem;
+  border-radius: 0.55rem;
+  background: color-mix(in srgb, var(--accent) 12%, var(--bg));
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border));
+}
+
+.lava__shop {
+  margin: 0 0 1.5rem;
+  padding: 1rem 1.05rem;
+  border-radius: 0.85rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.lava__shop--compact {
+  margin-bottom: 1.15rem;
+  padding: 0.85rem 0.95rem;
+}
+
+.lava__shop-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.lava__shop-title {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--text-h);
+}
+
+.lava__shop-balance {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.lava__shop-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.lava__shop-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.lava__shop-copy {
+  min-width: 0;
+}
+
+.lava__shop-item-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-h);
+}
+
+.lava__shop-level {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+
+.lava__shop-item-blurb {
+  margin: 0.15rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.lava__shop-pips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.22rem;
+  margin-top: 0.4rem;
+}
+
+.lava__shop-pip {
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 0.12rem;
+  background: color-mix(in srgb, var(--text) 18%, transparent);
+  border: 1px solid color-mix(in srgb, var(--border-strong) 70%, transparent);
+}
+
+.lava__shop-pip--on {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.lava__shop-buy {
+  appearance: none;
+  flex-shrink: 0;
+  border: 1.5px solid var(--border-strong);
+  background: transparent;
+  color: var(--text-h);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 0.45rem 0.75rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.lava__shop-buy:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+
+.lava__shop-buy:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.lava__shop-buy--owned {
+  opacity: 1;
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--border));
+  background: color-mix(in srgb, var(--accent) 12%, var(--bg));
+  color: var(--accent);
+}
+
+.lava__shop-notice {
+  margin: 0.7rem 0 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.lava__play-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.lava__height-delta {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.lava__height-delta--up {
+  color: var(--accent);
+}
+
+.lava__height-delta--down {
+  color: #a33a2f;
+}
+
+@media (prefers-color-scheme: dark) {
+  .lava__height-delta--down {
+    color: #f0a39a;
+  }
+}
+
+.lava__subject {
+  margin: 0 0 1.1rem;
+  padding: 0;
+  border: none;
+  min-inline-size: 0;
+}
+
+.lava__difficulty {
+  margin: 0 0 1.35rem;
+  padding: 0;
+  border: none;
+  min-inline-size: 0;
+}
+
+.lava__difficulty-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin-top: 0.45rem;
+}
+
+.lava__difficulty-option {
+  appearance: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  text-align: left;
+  border: 1.5px solid var(--border-strong);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  padding: 0.65rem 0.8rem;
+  border-radius: 0.55rem;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.lava__difficulty-option:hover {
+  color: var(--text-h);
+  background: var(--surface);
+}
+
+.lava__difficulty-option--active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.lava__difficulty-option--active:hover {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+  color: #fff;
+}
+
+.lava__difficulty-label {
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.lava__difficulty-blurb {
+  font-size: 0.78rem;
+  line-height: 1.35;
+  opacity: 0.88;
+}
+
+.lava__difficulty-summary {
+  margin: 0.65rem 0 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.lava__subject-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.45rem;
+}
+
+.lava__subject-option {
+  appearance: none;
+  border: 1.5px solid var(--border-strong);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 0.45rem 1rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.lava__subject-option:hover {
+  color: var(--text-h);
+  background: var(--surface);
+}
+
+.lava__subject-option--active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.lava__subject-option--active:hover {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+  color: #fff;
+}
+
+.lava__course {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin: 0 0 1.5rem;
+  max-width: 22rem;
+}
+
+.lava__course-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.lava__course-select {
+  appearance: none;
+  font: inherit;
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--text-h);
+  background:
+    linear-gradient(45deg, transparent 50%, var(--text) 50%) calc(100% - 1.1rem) calc(50% - 0.15rem) / 0.4rem 0.4rem no-repeat,
+    linear-gradient(135deg, var(--text) 50%, transparent 50%) calc(100% - 0.75rem) calc(50% - 0.15rem) / 0.4rem 0.4rem no-repeat,
+    color-mix(in srgb, var(--bg) 70%, #fff);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 0.55rem;
+  padding: 0.65rem 2.25rem 0.65rem 0.9rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.lava__course-select:hover,
+.lava__course-select:focus-visible {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.lava__panel {
+  animation: lava-rise 0.45s ease both;
+}
+
+.lava__eyebrow {
+  margin: 0 0 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.lava__support {
+  margin: 0 0 1.75rem;
+  max-width: 32rem;
+}
+
+.lava__progress {
+  margin: 0 0 0.85rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.lava__play {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 1.5rem 1.75rem;
+  align-items: start;
+}
+
+.lava__shaft {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  position: sticky;
+  top: 1rem;
+}
+
+.lava__shaft-well {
+  position: relative;
+  height: min(22rem, 55vh);
+  border-radius: 0.85rem;
+  overflow: hidden;
+  border: 1.5px solid var(--border-strong);
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--bg) 55%, #8eb4c8) 0%,
+      color-mix(in srgb, var(--bg) 80%, #c4a574) 55%,
+      color-mix(in srgb, var(--bg) 70%, #6b3a2a) 100%
+    );
+}
+
+.lava__fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background:
+    linear-gradient(
+      180deg,
+      #ff6b2d 0%,
+      #d63a1a 35%,
+      #8b1a0f 100%
+    );
+  box-shadow: 0 -0.4rem 1.2rem color-mix(in srgb, #ff6b2d 45%, transparent);
+  transition: height 0.12s linear;
+}
+
+.lava__fill::before {
+  content: '';
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  top: -0.35rem;
+  height: 0.7rem;
+  background:
+    radial-gradient(ellipse 40% 100% at 20% 50%, #ffb347 0%, transparent 70%),
+    radial-gradient(ellipse 35% 100% at 55% 40%, #ff8c42 0%, transparent 65%),
+    radial-gradient(ellipse 30% 100% at 80% 60%, #ff6b2d 0%, transparent 60%);
+  animation: lava-surface 1.4s ease-in-out infinite;
+}
+
+.lava__you {
+  position: absolute;
+  left: 50%;
+  width: 0.85rem;
+  height: 0.85rem;
+  margin-left: -0.425rem;
+  margin-bottom: -0.425rem;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 40%, transparent);
+  transition: bottom 0.25s ease;
+  z-index: 1;
+}
+
+.lava__you--danger {
+  background: #a33a2f;
+  box-shadow: 0 0 0 2px color-mix(in srgb, #a33a2f 45%, transparent);
+  animation: lava-pulse 0.9s ease-in-out infinite;
+}
+
+.lava__shaft-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.lava__shaft-stats p {
+  display: flex;
+  flex-direction: column;
+  gap: 0.05rem;
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.25;
+}
+
+.lava__stat-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.lava__stat-value {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--text-h);
+}
+
+.lava__prompt {
+  font-family: var(--display);
+  font-size: clamp(1.35rem, 3.5vw, 1.75rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  margin: 0 0 1.35rem;
+  color: var(--text-h);
+}
+
+.lava__choices {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.lava__choice {
+  appearance: none;
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--border-strong);
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  color: var(--text-h);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 0.85rem 1rem;
+  border-radius: 0.7rem;
+  cursor: pointer;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    transform 0.15s ease;
+}
+
+.lava__choice:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--border-strong));
+  transform: translateY(-1px);
+}
+
+.lava__choice:disabled {
+  cursor: default;
+}
+
+.lava__choice--correct {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, var(--bg));
+}
+
+.lava__choice--wrong {
+  border-color: #a33a2f;
+  background: color-mix(in srgb, #a33a2f 12%, var(--bg));
+}
+
+@media (prefers-color-scheme: dark) {
+  .lava__choice--wrong {
+    border-color: #f0a39a;
+    background: color-mix(in srgb, #f0a39a 12%, var(--bg));
+  }
+}
+
+.lava__feedback {
+  margin-top: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  animation: lava-rise 0.35s ease both;
+}
+
+.lava__explanation {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border-radius: 0.7rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--text-h);
+}
+
+.lava__cta {
+  appearance: none;
+  border: none;
+  align-self: flex-start;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 0.85rem 1.35rem;
+  border-radius: 0.65rem;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.lava__cta:hover {
+  background: var(--accent-strong);
+  transform: translateY(-1px);
+}
+
+.lava__score {
+  margin: 0.35rem 0 1rem;
+  color: var(--text-h);
+}
+
+.lava__score-value {
+  font-family: var(--display);
+  font-size: clamp(2.5rem, 8vw, 3.5rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.lava__score-total {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.lava__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem 1.1rem;
+}
+
+.lava__secondary {
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.lava__secondary:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+@keyframes lava-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lava-surface {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(4%);
+  }
+}
+
+@keyframes lava-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.72;
+  }
+}
+
+@media (max-width: 640px) {
+  .lava__play {
+    grid-template-columns: 1fr;
+  }
+
+  .lava__difficulty-options {
+    grid-template-columns: 1fr;
+  }
+
+  .lava__shaft {
+    position: static;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 0.85rem;
+  }
+
+  .lava__shaft-well {
+    width: 4.5rem;
+    flex-shrink: 0;
+    height: 10rem;
+  }
+
+  .lava__shaft-stats {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lava__panel,
+  .lava__feedback,
+  .lava__fill,
+  .lava__you {
+    animation: none;
+    transition: none;
+  }
+
+  .lava__clearance--danger,
+  .lava__you--danger,
+  .lava__fill::before {
+    animation: none;
+  }
+
+  .lava__choice:hover:not(:disabled),
+  .lava__cta:hover {
+    transform: none;
+  }
+}

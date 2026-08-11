@@ -1,0 +1,146 @@
+.page.badges {
+  max-width: 52rem;
+  width: 100%;
+}
+
+.badges__header {
+  margin-bottom: 2.5rem;
+  animation: badges-rise 0.5s ease both;
+}
+
+.badges__header h1 {
+  margin-bottom: 0.55rem;
+}
+
+.badges__header p {
+  color: var(--text);
+  font-size: 1.02rem;
+}
+
+.badges__section {
+  margin-bottom: 2.75rem;
+  animation: badges-rise 0.55s ease both;
+}
+
+.badges__section:nth-of-type(2) {
+  animation-delay: 0.06s;
+}
+
+.badges__section h2 {
+  font-family: var(--display);
+  font-size: 1.45rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.4rem;
+  color: var(--text-h);
+}
+
+.page.badges .badges__section-blurb {
+  margin: 0 0 1.75rem;
+  color: var(--text);
+  font-size: 0.98rem;
+}
+
+.badges__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr));
+  gap: 1.25rem 1.5rem;
+}
+
+.badges__item {
+  display: grid;
+  grid-template-columns: 3.25rem 1fr;
+  gap: 0.9rem;
+  align-items: start;
+  opacity: 0.72;
+}
+
+.badges__item--unlocked {
+  opacity: 1;
+}
+
+.badges__mark {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  border: 2px solid color-mix(in srgb, var(--accent) 28%, transparent);
+  background: transparent;
+  color: transparent;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  flex-shrink: 0;
+}
+
+.badges__item--unlocked .badges__mark {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.badges__copy h3 {
+  font-family: var(--display);
+  font-size: 1.1rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  margin: 0.15rem 0 0.3rem;
+  color: var(--text-h);
+}
+
+.badges__copy p {
+  margin: 0 0 0.7rem;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.badges__meter {
+  height: 0.3rem;
+  border-radius: 999px;
+  background: var(--surface-strong);
+  overflow: hidden;
+  margin-bottom: 0.4rem;
+}
+
+.badges__meter-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width 0.35s ease;
+}
+
+.badges__status {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.badges__item--unlocked .badges__status {
+  color: var(--accent);
+}
+
+@keyframes badges-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .badges__grid {
+    grid-template-columns: 1fr;
+  }
+}

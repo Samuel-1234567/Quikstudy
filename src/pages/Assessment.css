@@ -1,0 +1,349 @@
+.page.assessment {
+  max-width: none;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.assessment__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 44rem) minmax(11rem, 15rem);
+  gap: clamp(1.75rem, 4vw, 3.25rem);
+  align-items: start;
+  justify-content: center;
+  width: 100%;
+}
+
+.assessment__layout--solo {
+  grid-template-columns: minmax(0, 44rem);
+}
+
+.assessment__main {
+  min-width: 0;
+  width: 100%;
+}
+
+.assessment__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.assessment__back {
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.assessment__back:hover {
+  color: var(--text-h);
+}
+
+.assessment__badge {
+  margin-left: auto;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  padding: 0.3rem 0.55rem;
+  border-radius: 0.4rem;
+}
+
+.assessment__header {
+  margin-bottom: 2rem;
+  animation: assessment-rise 0.5s ease both;
+}
+
+.assessment__eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+.assessment__header h1 {
+  margin-bottom: 0.65rem;
+}
+
+.assessment__form {
+  animation: assessment-rise 0.55s ease 0.06s both;
+}
+
+.assessment__questions {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.assessment__question h2 {
+  font-family: var(--sans);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  margin: 0 0 0.85rem;
+  color: var(--text-h);
+  line-height: 1.4;
+}
+
+.assessment__choices {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.assessment__choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.65rem;
+  border: 1.5px solid var(--border);
+  background: color-mix(in srgb, var(--bg) 70%, #fff);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.assessment__choice:hover {
+  border-color: var(--border-strong);
+  background: var(--surface);
+}
+
+.assessment__choice input {
+  margin-top: 0.2rem;
+  accent-color: var(--accent);
+}
+
+.assessment__choice--selected {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+.assessment__choice--correct {
+  border-color: #2f6f4e;
+  background: color-mix(in srgb, #2f6f4e 12%, transparent);
+}
+
+.assessment__choice--wrong {
+  border-color: #a13a1a;
+  background: color-mix(in srgb, #a13a1a 12%, transparent);
+}
+
+.assessment__choice:has(input:disabled) {
+  cursor: default;
+}
+
+.assessment__explanation {
+  margin: 0.75rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.assessment__submit {
+  appearance: none;
+  border: none;
+  margin-top: 2rem;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 0.8rem 1.4rem;
+  border-radius: 0.65rem;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+}
+
+.assessment__submit:hover:not(:disabled) {
+  background: var(--accent-strong);
+  transform: translateY(-1px);
+}
+
+.assessment__submit:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.assessment__results {
+  margin-top: 2rem;
+}
+
+.assessment__score {
+  margin: 0 0 1rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.assessment__result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.assessment__submit--secondary {
+  background: transparent;
+  color: var(--accent);
+  border: 1.5px solid var(--accent);
+}
+
+.assessment__submit--secondary:hover {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+}
+
+@keyframes assessment-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .assessment__choice {
+    background: color-mix(in srgb, var(--bg) 80%, #1a2e2c);
+  }
+
+  .assessment__choice--correct {
+    color: #6fcf97;
+  }
+
+  .assessment__choice--wrong {
+    color: #f0a090;
+  }
+}
+
+@media (max-width: 900px) {
+  .assessment__layout {
+    grid-template-columns: minmax(0, 44rem);
+    justify-content: start;
+  }
+
+  .assessment__layout .course-path-sidebar {
+    order: -1;
+  }
+}
+
+.assessment__confirm {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: clamp(1.5rem, 5vw, 3rem);
+  background: var(--bg);
+  animation: assessment-confirm-fade 0.2s ease both;
+}
+
+.assessment__confirm-dialog {
+  width: min(100%, 28rem);
+  max-width: 100%;
+  text-align: center;
+  animation: assessment-confirm-rise 0.25s ease both;
+}
+
+.assessment__confirm-dialog h2 {
+  font-family: var(--display);
+  font-size: clamp(1.75rem, 4vw, 2.4rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin: 0 0 0.85rem;
+  color: var(--text-h);
+}
+
+.assessment__confirm-dialog p {
+  margin: 0 auto 1.75rem;
+  max-width: 24rem;
+  color: var(--text);
+  font-size: 1.08rem;
+  line-height: 1.5;
+}
+
+.assessment__confirm-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.assessment__confirm-btn {
+  appearance: none;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.2rem;
+  border-radius: 0.65rem;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.assessment__confirm-btn:hover {
+  background: var(--accent-strong);
+  transform: translateY(-1px);
+}
+
+.assessment__confirm-btn--ghost {
+  background: transparent;
+  color: var(--text-h);
+  box-shadow: inset 0 0 0 1.5px var(--border-strong);
+}
+
+.assessment__confirm-btn--ghost:hover {
+  background: var(--surface);
+  color: var(--text-h);
+}
+
+@keyframes assessment-confirm-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes assessment-confirm-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .assessment__submit {
+    width: 100%;
+  }
+
+  .assessment__confirm-actions {
+    flex-direction: column-reverse;
+  }
+
+  .assessment__confirm-actions .assessment__confirm-btn {
+    width: 100%;
+  }
+}

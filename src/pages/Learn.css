@@ -1,0 +1,98 @@
+.learn > p {
+  margin-bottom: 0;
+}
+
+.learn__list {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.learn__item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  padding: 1rem 1.15rem;
+  border-radius: 0.75rem;
+  border: 1.5px solid var(--border);
+  background: color-mix(in srgb, var(--bg) 70%, #fff);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+}
+
+.learn__item:hover {
+  border-color: var(--border-strong);
+  background: var(--surface);
+  transform: translateY(-1px);
+}
+
+.learn__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.learn__subject {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.learn__difficulty {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.45rem;
+  border-radius: 0.35rem;
+  background: var(--surface-strong);
+  color: var(--text-h);
+}
+
+.learn__difficulty--foundational {
+  background: color-mix(in srgb, #2f6f4e 16%, transparent);
+  color: #2f6f4e;
+}
+
+.learn__difficulty--core {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--accent);
+}
+
+.learn__difficulty--advanced {
+  background: color-mix(in srgb, #a15c1a 16%, transparent);
+  color: #a15c1a;
+}
+
+.learn__item-title {
+  font-family: var(--display);
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--text-h);
+}
+
+@media (prefers-color-scheme: dark) {
+  .learn__item {
+    background: color-mix(in srgb, var(--bg) 80%, #1a2e2c);
+  }
+
+  .learn__difficulty--foundational {
+    background: color-mix(in srgb, #6fcf97 18%, transparent);
+    color: #6fcf97;
+  }
+
+  .learn__difficulty--advanced {
+    background: color-mix(in srgb, #e0a35c 18%, transparent);
+    color: #e0a35c;
+  }
+}

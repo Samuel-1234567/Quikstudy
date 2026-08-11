@@ -1,0 +1,258 @@
+.page.lesson {
+  max-width: none;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.lesson__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 44rem) minmax(11rem, 15rem);
+  gap: clamp(1.75rem, 4vw, 3.25rem);
+  align-items: start;
+  justify-content: center;
+  width: 100%;
+}
+
+.lesson__main {
+  min-width: 0;
+  width: 100%;
+}
+
+.lesson__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.lesson__back {
+  color: var(--text);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.lesson__back:hover {
+  color: var(--text-h);
+}
+
+.lesson__progress {
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.lesson__header {
+  margin-bottom: 2rem;
+  animation: lesson-rise 0.5s ease both;
+}
+
+.lesson__eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+.lesson__header h1 {
+  margin-bottom: 0.65rem;
+}
+
+.lesson__lead {
+  font-size: 1.1rem;
+}
+
+.lesson__body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  animation: lesson-rise 0.55s ease 0.06s both;
+}
+
+.lesson__body > p {
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.lesson__example,
+.lesson__takeaway {
+  margin-top: 0.5rem;
+  padding: 1.15rem 1.25rem;
+  border-radius: 0.75rem;
+  border-left: 3px solid var(--accent);
+  background: var(--surface);
+}
+
+.lesson__example h2,
+.lesson__takeaway h2 {
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin: 0 0 0.45rem;
+  color: var(--accent);
+}
+
+.lesson__example p,
+.lesson__takeaway p {
+  margin: 0;
+  color: var(--text-h);
+  line-height: 1.5;
+}
+
+.lesson__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.lesson__nav-btn {
+  appearance: none;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.2rem;
+  border-radius: 0.65rem;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.lesson__nav-btn:hover {
+  background: var(--accent-strong);
+  transform: translateY(-1px);
+}
+
+.lesson__nav-btn--ghost {
+  background: transparent;
+  color: var(--text-h);
+  box-shadow: inset 0 0 0 1.5px var(--border-strong);
+}
+
+.lesson__nav-btn--ghost:hover {
+  background: var(--surface);
+  color: var(--text-h);
+}
+
+.lesson__confirm {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: clamp(1.5rem, 5vw, 3rem);
+  background: var(--bg);
+  animation: lesson-confirm-fade 0.2s ease both;
+}
+
+.lesson__confirm-dialog {
+  width: min(100%, 28rem);
+  max-width: 100%;
+  text-align: center;
+  animation: lesson-confirm-rise 0.25s ease both;
+}
+
+.lesson__confirm-dialog h2 {
+  font-family: var(--display);
+  font-size: clamp(1.75rem, 4vw, 2.4rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin: 0 0 0.85rem;
+  color: var(--text-h);
+}
+
+.lesson__confirm-dialog p {
+  margin: 0 auto 1.75rem;
+  max-width: 24rem;
+  color: var(--text);
+  font-size: 1.08rem;
+  line-height: 1.5;
+}
+
+.lesson__confirm-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@keyframes lesson-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lesson-confirm-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes lesson-confirm-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .lesson__layout {
+    grid-template-columns: minmax(0, 44rem);
+    justify-content: start;
+  }
+
+  .lesson__layout .course-path-sidebar {
+    order: -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .lesson__nav {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .lesson__nav-btn {
+    width: 100%;
+  }
+
+  .lesson__confirm-actions {
+    flex-direction: column-reverse;
+  }
+
+  .lesson__confirm-actions .lesson__nav-btn {
+    width: 100%;
+  }
+}
