@@ -17,6 +17,9 @@ type AuthState = {
   userId: string
   name: string
   email: string
+  createdAt: string
+  provider: string
+  avatarUrl: string
 }
 
 export type PendingConfirmation = {
@@ -62,9 +65,37 @@ function displayNameFromUser(user: User | null | undefined) {
   return 'Learner'
 }
 
+function providerFromUser(user: User) {
+  const fromApp =
+    typeof user.app_metadata?.provider === 'string'
+      ? user.app_metadata.provider
+      : ''
+  if (fromApp) return fromApp
+
+  const identity = user.identities?.[0]
+  return typeof identity?.provider === 'string' ? identity.provider : 'email'
+}
+
+function avatarFromUser(user: User) {
+  const meta = user.user_metadata
+  const url =
+    (typeof meta?.avatar_url === 'string' && meta.avatar_url) ||
+    (typeof meta?.picture === 'string' && meta.picture) ||
+    ''
+  return url
+}
+
 function authFromSession(session: Session | null): AuthState {
   if (!session?.user) {
-    return { isLoggedIn: false, userId: '', name: '', email: '' }
+    return {
+      isLoggedIn: false,
+      userId: '',
+      name: '',
+      email: '',
+      createdAt: '',
+      provider: '',
+      avatarUrl: '',
+    }
   }
 
   return {
@@ -72,6 +103,9 @@ function authFromSession(session: Session | null): AuthState {
     userId: session.user.id,
     name: displayNameFromUser(session.user),
     email: session.user.email ?? '',
+    createdAt: session.user.created_at ?? '',
+    provider: providerFromUser(session.user),
+    avatarUrl: avatarFromUser(session.user),
   }
 }
 
@@ -150,6 +184,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     userId: '',
     name: '',
     email: '',
+    createdAt: '',
+    provider: '',
+    avatarUrl: '',
   })
   const [isLoading, setIsLoading] = useState(true)
   const [pendingConfirmation, setPendingConfirmation] = useState(readPending)
@@ -232,7 +269,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await supabase.auth.signOut()
     writePending(null)
     setPendingConfirmation(null)
-    setAuth({ isLoggedIn: false, userId: '', name: '', email: '' })
+    setAuth({
+      isLoggedIn: false,
+      userId: '',
+      name: '',
+      email: '',
+      createdAt: '',
+      provider: '',
+      avatarUrl: '',
+    })
   }, [])
 
   const startEmailConfirmation = useCallback(
@@ -312,6 +357,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       userId: auth.userId,
       name: auth.name,
       email: auth.email,
+      createdAt: auth.createdAt,
+      provider: auth.provider,
+      avatarUrl: auth.avatarUrl,
       isLoading,
       pendingConfirmation,
       loginWithPassword,
